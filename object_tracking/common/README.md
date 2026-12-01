@@ -3,11 +3,22 @@
 ## Ablation studies
 - Ablate detector confidence. Compare Box Tracking vs. Mask Tracking. Analyze failure cases (occlusion, missed detections).
 
+## Questions
+- velocity componene not being tracked?
+- non-detection not being modelled in these trackign algorithms?
+
 ## Metrics
 
+### Accuracy vs precision
+- Accuracy is about correctness (trueness); precision is about consistency (repeatability).
+- Accuracy can be calculated with just one measurement, while Precision requires multiple measurements.
+- Accuracy is a good indicator of systemic bias, while precision indicates random error (variability)
+- An algorithm can be inaccurate, but precise (requires calibration / bias fix). It can also be accurate on average, without being precise (standard deviation high)
+
+
 ### Standard MOT metrics
-- MOTA(↑): Multi-object tracking accuracy
-- MOTP(↑): Multi-object tracking precision
+- MOTA(↑): Multi-object tracking accuracy (FP, FN, ID)
+- MOTP(↑): Multi-object tracking precision (bounding box overlap between predictions and ground truth)
 - FAF(↓): number of false alarms per frame. = sum (FP) / total_frames. (normalized value; %).
 - MT(↑): number of mostly tracked trajectories. I.e. target has the same label for at least 80% of its life span. (normalized value; %)
 - ML(↓): number of mostly lost trajectories. i.e. target is not tracked for at least 20% of its life span. (normalized value; %)
@@ -26,3 +37,15 @@ Evaluation measures with (↑), higher scores denote better performance; while f
 ### Temporally local metrics
 - [Temporally local metrics for MOT](https://github.com/google-research/localmot)
 - mAP, MOTA, IDF1, HOTA, ID switches
+
+
+## Related papers
+
+### Metrics
+- [Evaluating Multiple Object Tracking Performance: The CLEAR MOT Metrics](https://link.springer.com/article/10.1155/2008/246309)
+- [Local Metrics for Multi-Object Tracking](https://arxiv.org/pdf/2104.02631)
+
+### Camera based Multi object tracking
+- [MOTChallenge: A Benchmark for Single-Camera Multiple Target Tracking / MOT17 benchmark](https://arxiv.org/pdf/2010.07548)
+- [MOTChallenge 2015: Towards a Benchmark for Multi-Target Tracking](https://arxiv.org/pdf/1504.01942)
+- [MARS (Motion Analysis and Re-identification Set): A Video Benchmark for Large-Scale Person Re-Identification](https://link.springer.com/chapter/10.1007/978-3-319-46466-4_52)
