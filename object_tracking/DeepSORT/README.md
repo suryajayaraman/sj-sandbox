@@ -4,5 +4,4 @@
 
 ## References
 - [Deep SORT paper](https://arxiv.org/abs/1703.07402)
-- [Deep SORT official github implementation](https://github.com/abewley/sort)
-- [Deep SORT cpp implementation](https://github.com/yasenh/sort-cpp)
+- [Deep SORT official github implementation](https://github.com/nwojke/deep_sort)

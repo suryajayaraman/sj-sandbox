@@ -3,6 +3,7 @@
 ## Tracking algorithms common to different modalities
 - [Common Object Tracking topics](common/README.md)
 - [SORT (Simple Online and Realtime Tracking)](SORT/README.md)
+- [SORT with Deep Association metric](DeepSORT/README.md)
 - [ByteTrack algorithm](ByteTrack/README.md)
 
 ## 2D Multi Object tracking
