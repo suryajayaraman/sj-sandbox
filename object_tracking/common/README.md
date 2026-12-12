@@ -1,5 +1,12 @@
 # Common Object tracking topics
 
+## Common things to watch out for
+- Might need to run NMS (Non maximal suppression), which may or may not be run on GPU
+- Kalman filter values are often hacky and will most likely not work on other datasets
+- chi2sq values is often implemented as LUT (Look up table)
+- NMS was used in older algorithms, usually not GPU-compatible, and was replaced by end to end detection algorithms like DETR and variants.
+
+
 ## Ablation studies
 - Ablate detector confidence. Compare Box Tracking vs. Mask Tracking. Analyze failure cases (occlusion, missed detections).
 

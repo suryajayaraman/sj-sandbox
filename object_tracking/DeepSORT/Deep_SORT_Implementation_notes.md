@@ -1,0 +1,45 @@
+
+## [Deep SORT official github implementation](https://github.com/nwojke/deep_sort)
+- DL model, used for association is trained for person reidentification. Need custom model, if we're to train for different datasets.
+- KF class is implemented from scratch and details need to be verified.
+- Only tracks, which are marked as `confirmed` and age == 1, are considered for results.
+- deep_sort/*.py scripts contain important scripts. implementation seems good.
+
+### Implementation details
+- Tracker prediction step
+    - for every track, predict state, covariance for next timestep
+        - update time_since_update += 1
+- Tracker update step
+    - Inputs
+        - List of detections (N_det, 5) (x,y,w,h,c)
+        - Age threshold (A_max)
+        - Mahlanobis distance threshold for state vector
+        - Gating threshold for state comparison
+        - Gating threshold for appearance detection
+    - Logic
+        - Perform NMS and filter duplicate detections
+        - calculate cost matrix (N_tracks, N_det_filtered) including for tentative tracks
+            - For every track, project to measurement space and calculate mahalanobis distance to each detection
+                - y = Hx
+                - Distance = y * (S^-1) * y.T
+            - If the distance from detection to any track is outside chi2inv95(state_dim), assign infinity cost
+        - Pass remaining detections through feature description model and generate feature vector
+            - (N_det_filtered, feature_dim)
+        - store list of detections that have atleast one track associated with it (N_det_filtered_2)
+        - Calculate cosine distance between each detection and track available (N_det_filtered_2, N_tracks)
+        - If the cosine distance is outside appearance matching threshold (what dime is used?), assign infinity cost
+        - Initialize unmatched_detections = {D}, matched_detections = {}
+        - For age a =(1, A_max)
+            - filter tracks that have age == a
+            - calculate cost matrix (N_track_a, N_unmatched_detections)
+            - Find track-detection association result
+            - For each matched detection, move to matched detection
+            - For each track with matched detection, reset age to 0, and increment number of associated detections
+        - For each tentative track, if number of associated detections is three, confirm it
+            - **We can use history of movements to better estimate derivatives?**
+        - For each unmatched detection, initialize a tentative track with n_seen=1
+            - [x,y,w,h,c] can be converted to [u,v,gamma,h]
+            - Hardcoded values for u_dot,v_dot,gamma_dot,h_dot?
+            - Variance also initialized with hardcoded values
+    - Output
+        - list of confirmed tracks, as output

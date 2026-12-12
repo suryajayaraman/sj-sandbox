@@ -10,4 +10,5 @@
 
 
 ### python
+- [Official implementation](https://github.com/FoundationVision/ByteTrack)
 - [BoxMOT: Pluggable Python and C++ SOTA multi-object tracking modules with support for axis-aligned and oriented bounding boxes](https://github.com/mikel-brostrom/boxmot)
