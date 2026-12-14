@@ -1,11 +1,12 @@
 # Common Object tracking topics
 
 ## Common things to watch out for
-- Might need to run NMS (Non maximal suppression), which may or may not be run on GPU
+- Might need to run NMS (Non maximal suppression), which may or may not be run on GPU. Was replaced by end to end detection algorithms like DETR and variants.
 - Kalman filter values are often hacky and will most likely not work on other datasets
 - chi2sq values is often implemented as LUT (Look up table)
-- NMS was used in older algorithms, usually not GPU-compatible, and was replaced by end to end detection algorithms like DETR and variants.
-
+- **Can we use history of movements to better estimate derivatives?**
+- Re-identification is a trade-off, we need to decide - if we do it, latency will be high. Else, track fragmentation will occur.
+- MOT datasets don't have velocity information (either through IMU, speed etc). Hence, relative motion is difficult to model, without knowing if it was the ego vehicle moving or the objects in the scene moving.
 
 ## Ablation studies
 - Ablate detector confidence. Compare Box Tracking vs. Mask Tracking. Analyze failure cases (occlusion, missed detections).
@@ -56,3 +57,8 @@ Evaluation measures with (↑), higher scores denote better performance; while f
 - [MOTChallenge: A Benchmark for Single-Camera Multiple Target Tracking / MOT17 benchmark](https://arxiv.org/pdf/2010.07548)
 - [MOTChallenge 2015: Towards a Benchmark for Multi-Target Tracking](https://arxiv.org/pdf/1504.01942)
 - [MARS (Motion Analysis and Re-identification Set): A Video Benchmark for Large-Scale Person Re-Identification](https://link.springer.com/chapter/10.1007/978-3-319-46466-4_52)
+
+
+## Implementations
+- [Modern C++ multi-object tracking library featuring SORT, ByteTrack, OC-SORT, BoostTrack, and more built for real-time performance, cross-platform deployment, and MOT benchmarks.](https://github.com/Geekgineer/motcpp?tab=readme-ov-file)
+- [BoxMOT: Pluggable Python and C++ SOTA multi-object tracking modules with support for axis-aligned and oriented bounding boxes](https://github.com/mikel-brostrom/boxmot)
