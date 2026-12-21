@@ -43,3 +43,14 @@
             - Variance also initialized with hardcoded values
     - Output
         - list of confirmed tracks, as output
+- Cosine based nearest neighbours distance metric is used for feature vector comparison
+- Default configuration parameters
+    - confidence threshold (0.8)
+    - min detection height -bounding boxes below this will be discarded (0)
+    - nms max overlap (1.0)
+    - Max cosine distance - gating distance for feature descriptors. (0.2)
+    - nn_budget - maximum size of feature descriptors to keep track of (None)
+- **Kalman Filter** class implements linear Kalman filter for state prediction and tracking. `Cholesky decomposition` is used for calculating Matrix inverse.
+- Split track set into confirmed and unconfirmed tracks.
+- Associate confirmed tracks using appearance features.
+- Associate remaining tracks together with unconfirmed tracks using IOU.

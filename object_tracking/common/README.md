@@ -4,7 +4,10 @@
 - Might need to run NMS (Non maximal suppression), which may or may not be run on GPU. Was replaced by end to end detection algorithms like DETR and variants.
 - Kalman filter values are often hacky and will most likely not work on other datasets
 - chi2sq values is often implemented as LUT (Look up table)
-- **Can we use history of movements to better estimate derivatives?**
+- Cholesky decomposition is useful for matrix inverse calculation
+    - Mahalanobis distance calculation
+    - Kalman filter update step
+- **Can we use history of movements to better estimate derivatives?**. Track initialization is currently based on just one measuremnt.
 - Re-identification is a trade-off, we need to decide - if we do it, latency will be high. Else, track fragmentation will occur.
 - MOT datasets don't have velocity information (either through IMU, speed etc). Hence, relative motion is difficult to model, without knowing if it was the ego vehicle moving or the objects in the scene moving.
 
@@ -62,3 +65,5 @@ Evaluation measures with (↑), higher scores denote better performance; while f
 ## Implementations
 - [Modern C++ multi-object tracking library featuring SORT, ByteTrack, OC-SORT, BoostTrack, and more built for real-time performance, cross-platform deployment, and MOT benchmarks.](https://github.com/Geekgineer/motcpp?tab=readme-ov-file)
 - [BoxMOT: Pluggable Python and C++ SOTA multi-object tracking modules with support for axis-aligned and oriented bounding boxes](https://github.com/mikel-brostrom/boxmot)
+- [Faster Non maximal suppression implementation](http://www.pyimagesearch.com/2015/02/16/faster-non-maximum-suppression-python/)
+- [SOTA Re-identification methods and techniques in pytorch](https://github.com/JDAI-CV/fast-reid)

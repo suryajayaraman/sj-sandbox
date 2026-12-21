@@ -5,4 +5,4 @@
 
 ## References
 - [Deep SORT paper](https://arxiv.org/abs/1703.07402)
-- [Deep SORT official github implementation](https://github.com/nwojke/deep_sort)
+- [Deep SORT official github implementation](https://github.com/nwojke/deep_sort) - -uses tensorflow though
