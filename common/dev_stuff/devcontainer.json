@@ -11,6 +11,10 @@
         }
     },
 
+    "mounts": [
+        "source=/mnt/data,target=/mnt/data,type=bind,consistency=cached"
+    ],
+
     "runArgs": [
         "--gpus=all"
     ],
