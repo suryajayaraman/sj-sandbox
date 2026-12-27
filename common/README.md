@@ -83,3 +83,5 @@ it can get negative values also.
 ## Validation strategy
 ### CV strategy
 - [k-fold vs stratified kfold](https://www.google.com/search?q=when+to+use+kfold+and+when+to+use+stratified+k+fold&oq=when+to+use+kfold+and+when+to+use+stratified+k+fold&aqs=chrome..69i57.12117j0j1&sourceid=chrome&ie=UTF-8)
+- [Cross-validation strategies for data with temporal, spatial,hierarchical, or phylogenetic structure](https://nsojournals.onlinelibrary.wiley.com/doi/epdf/10.1111/ecog.02881)
+- [D-LeDe: A Data Leakage Detection Method for Automotive Perception Systems](https://research.chalmers.se/en/publication/546273)
