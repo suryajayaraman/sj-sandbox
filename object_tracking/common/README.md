@@ -16,6 +16,7 @@
 - SimOTA label assignment strategy.
 - Tracklet interpolation for finding position of objects, that have been occluded for some time (only during training). Effective post-processing method.
 - Difficult cases include occlusion, motion blur, small objects.
+- `trackeval` python package for generating evaluation metrics (HOTA (Higher Order Tracking Accuracy), CLEAR MOT (MOTA, MOTP), Identity (IDF1, IDP, IDR), VACE, and Count metrics) for common MOT datasets (MOTChallenge (MOT15–20), KITTI, RobMOTS, NuScenes, BDD100K, YouTubeVIS, and TAO)
 
 ## Training details
 
@@ -28,11 +29,13 @@
 - Association methods - IoU, ReID for camera based detectors
 - Smaller vs Larger models.
 - Input image size (512x928  to 800x1440)
+- Oriented bounding boxes (OAB) vs Axis Aligned bounding boxes (AABB)
 
 ## Questions
 - velocity component not being tracked in metrics?
 - non-detection not being modelled in these trackign algorithms?
 - **Using first half of videos in training set for "training" and remaining for "validation" (in ByteTrack and prior videos), introduces data leakage??**
+- Are we ignoring associations, where the object classes are not same? (referred to as per-class tracking)
 
 ## Metrics
 
