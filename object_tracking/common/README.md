@@ -72,6 +72,8 @@ Evaluation measures with (↑), higher scores denote better performance; while f
 - IDF1 evaluates idetnfity preservation ability and focus more on assocation peformance.
 - HOTA is recent metrics that balances effect of performance acurate detection, associatioon and localization.
 
+### Implementation
+- [TrackEval repo](https://github.com/JonathonLuiten/TrackEval/tree/master)
 
 ## Choosing the right tracker
 
